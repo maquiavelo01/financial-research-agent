@@ -88,7 +88,7 @@ Get a free API key at [Google AI Studio](https://aistudio.google.com/apikey).
 
 ### 3. Add financial documents
 
-Place one or more PDF files (earnings reports, 10-K summaries, etc.) in the `data/` folder.
+Place one or more PDF files (earnings reports, 10-K summaries, etc.) in the `data/` folder. See [`data/README.md`](data/README.md) for the specific documents used in this project and links to download them from SEC EDGAR.
 
 ### 4. Ingest documents
 
