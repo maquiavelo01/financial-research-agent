@@ -149,6 +149,11 @@ st.markdown("""
 
 # ── Helper: render agent trace ────────────────────────────────────────────────
 
+def _escape_dollars(text: str) -> str:
+    """Escape dollar signs so Streamlit doesn't render them as LaTeX."""
+    return text.replace("$", "\\$")
+
+
 _ROUTE_LABELS = {
     "retrieve": "📄 Document Retrieval",
     "tool": "🔧 Tool Execution",
@@ -277,7 +282,7 @@ if not st.session_state.messages:
 
 for i, msg in enumerate(st.session_state.messages):
     with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
+        st.markdown(_escape_dollars(msg["content"]))
 
         if msg["role"] == "assistant" and i < len(st.session_state.agent_traces):
             trace = st.session_state.agent_traces[i]
@@ -328,7 +333,7 @@ if user_input:
                 result = st.session_state.graph.invoke(agent_input)
 
                 answer = result.get("response", "I'm sorry, I could not generate a response.")
-                st.markdown(answer)
+                st.markdown(_escape_dollars(answer))
 
                 trace = {
                     "route": result.get("route", ""),
